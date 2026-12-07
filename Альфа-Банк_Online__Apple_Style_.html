@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Альфа-Банк Онлайн</title>
+    
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Шрифт Inter в качестве веб-аналога SF Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Иконки Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        alfa: {
+                            red: '#EF3124',
+                            darkRed: '#C81E12',
+                            lightRed: '#FF5A4E',
+                            black: '#0B0B0D',
+                            cardDark: '#161619',
+                            elevatedDark: '#222227',
+                            surfaceLight: '#F4F5F7',
+                        }
+                    },
+                    animation: {
+                        'shake': 'shake 0.45s cubic-bezier(.36,.07,.19,.97) both',
+                        'spring-in': 'springIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards',
+                        'fade-in': 'fadeIn 0.25s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-7px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(7px, 0, 0)' }
+                        },
+                        springIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.92) translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые настройки и отключение выделения на кнопках для нативного iOS ощущения */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        input, textarea {
+            user-select: text;
+        }
+
+        /* Кастомный скроллбар в стиле macOS */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.5);
+        }
+
+        /* Эффекты Glassmorphism */
+        .glass-dark {
+            background: rgba(22, 22, 26, 0.78);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .glass-light {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        /* 3D Карта Альфа-Банка */
+        .alfa-card-perspective {
+            perspective: 1200px;
+        }
+        .alfa-card-inner {
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            background: radial-gradient(120% 120% at 100% 0%, #EF3124 0%, #6D110B 48%, #121215 100%);
+        }
+        .alfa-card-frozen {
+            filter: grayscale(0.85) brightness(0.75);
+        }
+        .card-glare {
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.22) 0%, transparent 60%);
+        }
+
+        /* Анимация кнопки нажатия как в iOS */
+        .ios-btn {
+            transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.14s ease, background-color 0.2s ease;
+        }
+        .ios-btn:active {
+            transform: scale(0.95);
+            opacity: 0.85;
+        }
+
+        /* Анимация галочки Apple Pay */
+        .checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 3;
+            stroke-miterlimit: 10;
+            stroke: #10B981;
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .checkmark-check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            stroke-width: 3.5;
+            stroke: #10B981;
+            fill: none;
+            animation: stroke 0.35s cubic-bezier(0.65, 0, 0.45, 1) 0.5s forwards;
+        }
+        @keyframes stroke {
+            100% { stroke-dashoffset: 0; }
+        }
+
+        /* Безопасные отступы для iPhone с вырезом */
+        .pb-safe {
+            padding-bottom: max(1rem, env(safe-area-inset-bottom));
+        }
+    </style>
+</head>
+<body class="bg-[#F2F3F7] text-gray-900 dark:bg-[#0B0B0D] dark:text-white transition-colors duration-300 min-h-screen">
+
+    <!-- ==================== ТОСТ-УВЕДОМЛЕНИЯ (Dynamic Island Style) ==================== -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"></div>
+
+    <!-- ==================== ЭКРАН 1: АВТОРИЗАЦИЯ И РЕГИСТРАЦИЯ ==================== -->
+    <div id="auth-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-between p-6 bg-[#F2F3F7] dark:bg-[#0B0B0D] transition-opacity duration-300">
+        
+        <!-- Верхний логотип Альфа-Банка -->
+        <div class="w-full max-w-md flex items-center justify-between pt-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-alfa-red flex items-center justify-center shadow-lg shadow-alfa-red/30">
+                    <!-- Фирменная буква А -->
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 3L4.5 20h3.3l1.6-3.8h5.2l1.6 3.8h3.3L12 3zm-1.5 10.3L12 9.5l1.5 3.8h-3zM5 21h14v2H5v-2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-tight">Альфа-Банк</span>
+                    <span class="block text-[11px] text-gray-500 dark:text-gray-400 font-medium">Онлайн</span>
+                </div>
+            </div>
+            <button onclick="toggleTheme()" class="ios-btn p-2.5 rounded-full bg-white dark:bg-[#1C1C21] shadow-sm border border-gray-200/60 dark:border-white/10 text-gray-600 dark:text-gray-300" title="Сменить тему">
+                <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+            </button>
+        </div>
+
+        <!-- Блок 1А: Первичная регистрация (если пользователь не зарегистрирован) -->
+        <div id="register-view" class="w-full max-w-sm my-auto hidden animate-spring-in">
+            <div class="bg-white dark:bg-[#16161A] rounded-[32px] p-7 shadow-xl border border-gray-100 dark:border-white/5">
+                <div class="w-14 h-14 rounded-2xl bg-alfa-red/10 text-alfa-red flex items-center justify-center mb-5">
+                    <i data-lucide="shield-check" class="w-7 h-7"></i>
+                </div>
+                <h1 class="text-2xl font-bold tracking-tight mb-2">Добро пожаловать</h1>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Создайте профиль и задайте 4-значный PIN-код для быстрого входа в банк.</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Ваше имя</label>
+                        <input type="text" id="reg-name" placeholder="Например, Александр" maxlength="24"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-[#222228] border border-transparent focus:border-alfa-red focus:bg-white dark:focus:bg-[#1A1A1F] outline-none transition-all font-medium text-base">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Придумайте PIN-код (4 цифры)</label>
+                        <input type="password" inputmode="numeric" pattern="[0-9]*" id="reg-pin" placeholder="••••" maxlength="4"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-[#222228] border border-transparent focus:border-alfa-red focus:bg-white dark:focus:bg-[#1A1A1F] outline-none transition-all font-bold text-center text-2xl tracking-[0.6em]">
+                    </div>
+                    <p id="reg-error" class="text-xs text-alfa-red font-medium hidden"></p>
+                    <button onclick="completeRegistration()" class="ios-btn w-full py-4 rounded-2xl bg-alfa-red hover:bg-alfa-darkRed text-white font-semibold text-base shadow-lg shadow-alfa-red/25 mt-2">
+                        Открыть счет
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок 1Б: Вход по PIN-коду (iOS Lockscreen Keypad) -->
+        <div id="pin-view" class="w-full max-w-xs my-auto flex flex-col items-center hidden animate-spring-in">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-alfa-red to-orange-500 p-0.5 mb-4 shadow-lg shadow-alfa-red/20">
+                <div class="w-full h-full rounded-full bg-white dark:bg-[#16161A] flex items-center justify-center text-xl font-bold text-alfa-red" id="pin-avatar-letter">
+                    А
+                </div>
+            </div>
+            <h2 class="text-xl font-bold tracking-tight" id="pin-greeting">Здравствуйте, Александр</h2>
+            <p id="pin-subtitle" class="text-sm text-gray-500 dark:text-gray-400 mt-1 mb-7">Введите код доступа</p>
+
+            <!-- Индикаторы точек PIN -->
+            <div id="pin-dots" class="flex items-center gap-5 mb-10">
+                <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-gray-300 dark:border-gray-600 transition-all duration-150"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-gray-300 dark:border-gray-600 transition-all duration-150"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-gray-300 dark:border-gray-600 transition-all duration-150"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-gray-300 dark:border-gray-600 transition-all duration-150"></div>
+            </div>
+
+            <!-- Цифровая клавиатура iOS -->
+            <div class="grid grid-cols-3 gap-x-6 gap-y-4 w-full max-w-[280px]">
+                <button onclick="pressPinDigit('1')" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full bg-white/90 dark:bg-[#1C1C22] hover:bg-gray-100 dark:hover:bg-[#27272F] flex flex-col items-center justify-center shadow-sm border border-gray-200/50 dark:border-white/5">
+                    <span class="text-2xl font-semibold">1</span>
+                </button>
+                <button onclick="pressPinDigit('2')" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full bg-white/90 dark:bg-[#1C1C22] hover:bg-gray-100 dark:hover:bg-[#27272F] flex flex-col items-center justify-center shadow-sm border border-gray-200/50 dark:border-white/5">
+                    <span class="text-2xl font-semibold">2</span>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-400 -mt-1">ABC</span>
+                </button>
+                <button onclick="pressPinDigit('3')" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full bg-white/90 dark:bg-[#1C1C22] hover:bg-gray-100 dark:hover:bg-[#27272F] flex flex-col items-center justify-center shadow-sm border border-gray-200/50 dark:border-white/5">
+                    <span class="text-2xl font-semibold">3</span>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-400 -mt-1">DEF</span>
+                </button>
+                <button onclick="pressPinDigit('4')" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full bg-white/90 dark:bg-[#1C1C22] hover:bg-gray-100 dark:hover:bg-[#27272F] flex flex-col items-center justify-center shadow-sm border border-gray-200/50 dark:border-white/5">
+                    <span class="text-2xl font-semibold">4</span>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-400 -mt-1">GHI</span>
+                </button>
+                <button onclick="pressPinDigit('5')" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full bg-white/90 dark:bg-[#1C1C22] hover:bg-gray-100 dark:hover:bg-[#27272F] flex flex-col items-center justify-center shadow-sm border border-gray-200/50 dark:border-white/5">
+                    <span class="text-2xl font-semibold">5</span>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-400 -mt-1">JKL</span>
+                </button>
+                <button onclick="pressPinDigit('6')" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full bg-white/90 dark:bg-[#1C1C22] hover:bg-gray-100 dark:hover:bg-[#27272F] flex flex-col items-center justify-center shadow-sm border border-gray-200/50 dark:border-white/5">
+                    <span class="text-2xl font-semibold">6</span>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-400 -mt-1">MNO</span>
+                </button>
+                <button onclick="pressPinDigit('7')" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full bg-white/90 dark:bg-[#1C1C22] hover:bg-gray-100 dark:hover:bg-[#27272F] flex flex-col items-center justify-center shadow-sm border border-gray-200/50 dark:border-white/5">
+                    <span class="text-2xl font-semibold">7</span>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-400 -mt-1">PQRS</span>
+                </button>
+                <button onclick="pressPinDigit('8')" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full bg-white/90 dark:bg-[#1C1C22] hover:bg-gray-100 dark:hover:bg-[#27272F] flex flex-col items-center justify-center shadow-sm border border-gray-200/50 dark:border-white/5">
+                    <span class="text-2xl font-semibold">8</span>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-400 -mt-1">TUV</span>
+                </button>
+                <button onclick="pressPinDigit('9')" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full bg-white/90 dark:bg-[#1C1C22] hover:bg-gray-100 dark:hover:bg-[#27272F] flex flex-col items-center justify-center shadow-sm border border-gray-200/50 dark:border-white/5">
+                    <span class="text-2xl font-semibold">9</span>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-400 -mt-1">WXYZ</span>
+                </button>
+                
+                <!-- Сброс / Выход -->
+                <button onclick="openModal('reset-pin-modal')" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full flex items-center justify-center text-xs font-medium text-gray-500 hover:text-alfa-red transition-colors">
+                    Забыли?
+                </button>
+                <button onclick="pressPinDigit('0')" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full bg-white/90 dark:bg-[#1C1C22] hover:bg-gray-100 dark:hover:bg-[#27272F] flex flex-col items-center justify-center shadow-sm border border-gray-200/50 dark:border-white/5">
+                    <span class="text-2xl font-semibold">0</span>
+                </button>
+                <button onclick="backspacePin()" class="ios-btn h-[72px] w-[72px] mx-auto rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-alfa-red">
+                    <i data-lucide="delete" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="text-center pb-2">
+            <p class="text-xs text-gray-400">Защищено биометрией и шифрованием Альфа-ID</p>
+        </div>
+    </div>
+
+
+    <!-- ==================== ОСНОВНОЕ ПРИЛОЖЕНИЕ (ДАШБОРД) ==================== -->
+    <div id="main-app" class="hidden min-h-screen flex flex-col lg:flex-row">
+        
+        <!-- Десктопный Sidebar (слева на экранах lg и больше) -->
+        <aside class="hidden lg:flex flex-col w-72 fixed inset-y-0 left-0 bg-white dark:bg-[#121215] border-r border-gray-200/70 dark:border-white/5 p-6 z-30">
+            <!-- Логотип -->
+            <div class="flex items-center gap-3.5 mb-10 px-2">
+                <div class="w-11 h-11 rounded-2xl bg-alfa-red flex items-center justify-center shadow-lg shadow-alfa-red/25">
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 3L4.5 20h3.3l1.6-3.8h5.2l1.6 3.8h3.3L12 3zm-1.5 10.3L12 9.5l1.5 3.8h-3zM5 21h14v2H5v-2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl tracking-tight leading-none">Альфа-Банк</h1>
+                    <span class="text-xs text-gray-400 font-medium">Премиум Онлайн</span>
+                </div>
+            </div>
+
+            <!-- Меню навигации -->
+            <nav class="space-y-1.5 flex-1">
+                <button onclick="switchTab('home')" data-nav="home" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl font-semibold text-sm transition-all bg-alfa-red/10 text-alfa-red">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span>Главный экран</span>
+                </button>
+                <button onclick="switchTab('payments')" data-nav="payments" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl font-semibold text-sm transition-all text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5">
+                    <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+                    <span>Платежи и переводы</span>
+                </button>
+                <button onclick="switchTab('goals')" data-nav="goals" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl font-semibold text-sm transition-all text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5">
+                    <i data-lucide="piggy-bank" class="w-5 h-5"></i>
+                    <span>Копилки и цели</span>
+                </button>
+                <button onclick="switchTab('analytics')" data-nav="analytics" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl font-semibold text-sm transition-all text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5">
+                    <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                    <span>Аналитика расходов</span>
+                </button>
+                <button onclick="switchTab('settings')" data-nav="settings" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl font-semibold text-sm transition-all text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Настройки и карта</span>
+                </button>
+            </nav>
+
+            <!-- Нижний профиль в сайдбаре -->
+            <div class="pt-4 border-t border-gray-200/70 dark:border-white/5 space-y-3">
+                <div class="flex items-center justify-between px-2">
+                    <span class="text-xs text-gray-400 font-medium">Оформление</span>
+                    <button onclick="toggleTheme()" class="ios-btn flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-[#1E1E24] text-xs font-semibold">
+                        <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-3.5 h-3.5 block dark:hidden text-indigo-500"></i>
+                        <span class="dark:hidden">Тёмная</span>
+                        <span class="hidden dark:inline">Светлая</span>
+                    </button>
+                </div>
+                <button onclick="lockApp()" class="ios-btn w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-gray-100 dark:bg-[#1C1C22] hover:bg-alfa-red/10 hover:text-alfa-red text-sm font-semibold transition-colors">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>Заблокировать</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Основная рабочая область -->
+        <main class="flex-1 lg:pl-72 pb-28 lg:pb-12">
+            
+            <!-- Верхний Sticky Header (Мобильный и Планшетный) -->
+            <header class="sticky top-0 z-20 glass-light dark:glass-dark border-b border-gray-200/50 dark:border-white/5 px-4 sm:px-8 py-3.5">
+                <div class="max-w-6xl mx-auto flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <button onclick="switchTab('settings')" class="ios-btn w-10 h-10 rounded-full bg-gradient-to-tr from-alfa-red to-rose-500 p-0.5 shadow-sm">
+                            <div class="w-full h-full rounded-full bg-white dark:bg-[#18181C] flex items-center justify-center font-bold text-alfa-red text-sm" id="header-avatar">
+                                А
+                            </div>
+                        </button>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <h2 class="font-bold text-base sm:text-lg tracking-tight" id="header-username">Александр</h2>
+                                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-alfa-red/15 text-alfa-red">Alfa Only</span>
+                            </div>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 hidden sm:block">Все счета защищены • Курс USD: 89.40 ₽</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Скрытие баланса -->
+                        <button onclick="toggleBalanceVisibility()" class="ios-btn p-2.5 rounded-full bg-gray-100/80 dark:bg-[#1E1E24] text-gray-600 dark:text-gray-300" title="Скрыть/показать баланс">
+                            <i data-lucide="eye" id="eye-icon-open" class="w-5 h-5"></i>
+                            <i data-lucide="eye-off" id="eye-icon-closed" class="w-5 h-5 hidden"></i>
+                        </button>
+                        <!-- Переключатель темы -->
+                        <button onclick="toggleTheme()" class="ios-btn p-2.5 rounded-full bg-gray-100/80 dark:bg-[#1E1E24] text-gray-600 dark:text-gray-300 lg:hidden" title="Тема">
+                            <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                            <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                        </button>
+                        <!-- Блокировка PIN -->
+                        <button onclick="lockApp()" class="ios-btn p-2.5 rounded-full bg-gray-100/80 dark:bg-[#1E1E24] text-gray-600 dark:text-gray-300 lg:hidden" title="Заблокировать">
+                            <i data-lucide="lock" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Контейнер вкладок -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6">
+
+                <!-- ==================== ВКЛАДКА 1: ГЛАВНЫЙ ЭКРАН ==================== -->
+                <section id="tab-home" class="tab-content space-y-6 animate-fade-in">
+                    
+                    <!-- Сетка: Левая колонка (Карта + Быстрые действия + Кэшбэк) и Правая колонка (История операций) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        
+                        <!-- Левая колонка (5/12 на ПК) -->
+                        <div class="lg:col-span-5 space-y-6">
+                            
+                            <!-- Интерактивная 3D Банковская Карта Альфа-Банка -->
+                            <div class="alfa-card-perspective">
+                                <div id="alfa-card" onmousemove="handleCardTilt(event)" onmouseleave="resetCardTilt()"
+                                    class="alfa-card-inner relative w-full aspect-[1.586/1] rounded-[28px] p-6 sm:p-7 text-white shadow-2xl shadow-alfa-red/20 overflow-hidden flex flex-col justify-between border border-white/15">
+                                    
+                                    <!-- Световой блик при наклоне -->
+                                    <div id="card-glare" class="card-glare absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-300"></div>
+                                    
+                                    <!-- Декоративные круги на фоне карты -->
+                                    <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                                    <div class="absolute -left-10 -bottom-14 w-40 h-40 rounded-full bg-black/40 blur-xl pointer-events-none"></div>
+
+                                    <!-- Верх карты: Тип карты и Логотип -->
+                                    <div class="relative z-10 flex items-center justify-between">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-8 h-8 rounded-xl bg-white text-alfa-red flex items-center justify-center font-black text-lg shadow-sm">
+                                                А
+                                            </div>
+                                            <div>
+                                                <span class="font-bold text-sm tracking-wide block leading-tight">Альфа-Карта</span>
+                                                <span id="card-status-badge" class="text-[11px] text-white/75 font-medium">Активна • МИР Supreme</span>
+                                            </div>
+                                        </div>
+                                        <!-- Бесконтактная оплата NFC -->
+                                        <i data-lucide="wifi" class="w-6 h-6 text-white/70 rotate-90"></i>
+                                    </div>
+
+                                    <!-- Центр карты: Баланс -->
+                                    <div class="relative z-10 my-auto pt-2">
+                                        <span class="text-xs text-white/70 font-medium uppercase tracking-wider">Доступный остаток</span>
+                                        <div class="flex items-baseline gap-2 mt-0.5">
+                                            <span id="card-balance-display" class="text-3xl sm:text-4xl font-extrabold tracking-tight">148 560,00 ₽</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Низ карты: Номер карты и реквизиты -->
+                                    <div class="relative z-10 flex items-end justify-between pt-2">
+                                        <button onclick="copyCardNumber()" class="ios-btn group flex items-center gap-2 bg-black/25 hover:bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 transition-all">
+                                            <span id="card-number-display" class="font-mono text-xs sm:text-sm tracking-wider text-white/95">2200 •••• •••• 4819</span>
+                                            <i data-lucide="copy" class="w-3.5 h-3.5 text-white/70 group-hover:text-white"></i>
+                                        </button>
+
+                                        <button onclick="toggleCardDetails()" class="ios-btn flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">
+                                            <span id="card-expiry-cvv">09/29 • CVV</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- Плашка заморозки карты -->
+                                    <div id="frozen-overlay" class="hidden absolute inset-0 z-20 bg-black/65 backdrop-blur-sm flex flex-col items-center justify-center text-center p-4">
+                                        <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center mb-2">
+                                            <i data-lucide="snowflake" class="w-6 h-6"></i>
+                                        </div>
+                                        <p class="font-bold text-base">Карта заморожена</p>
+                                        <p class="text-xs text-gray-300 mt-0.5 mb-3">Операции по карте временно приостановлены</p>
+                                        <button onclick="toggleFreezeCard()" class="ios-btn px-4 py-2 rounded-xl bg-white text-black text-xs font-bold">
+                                            Разморозить
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Быстрые действия в стиле iOS -->
+                            <div class="grid grid-cols-4 gap-3">
+                                <button onclick="openTransferModal()" class="ios-btn flex flex-col items-center gap-2 p-3 rounded-3xl bg-white dark:bg-[#16161A] shadow-sm border border-gray-100 dark:border-white/5">
+                                    <div class="w-12 h-12 rounded-2xl bg-alfa-red text-white flex items-center justify-center shadow-md shadow-alfa-red/25">
+                                        <i data-lucide="send" class="w-5 h-5"></i>
+                                    </div>
+                                    <span class="text-xs font-semibold">Перевести</span>
+                                </button>
+
+                                <button onclick="openModal('topup-modal')" class="ios-btn flex flex-col items-center gap-2 p-3 rounded-3xl bg-white dark:bg-[#16161A] shadow-sm border border-gray-100 dark:border-white/5">
+                                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+                                        <i data-lucide="plus" class="w-6 h-6"></i>
+                                    </div>
+                                    <span class="text-xs font-semibold">Пополнить</span>
+                                </button>
+
+                                <button onclick="openModal('pay-service-modal')" class="ios-btn flex flex-col items-center gap-2 p-3 rounded-3xl bg-white dark:bg-[#16161A] shadow-sm border border-gray-100 dark:border-white/5">
+                                    <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-500 flex items-center justify-center">
+                                        <i data-lucide="qr-code" class="w-5 h-5"></i>
+                                    </div>
+                                    <span class="text-xs font-semibold">Оплатить</span>
+                                </button>
+
+                                <button onclick="switchTab('goals')" class="ios-btn flex flex-col items-center gap-2 p-3 rounded-3xl bg-white dark:bg-[#16161A] shadow-sm border border-gray-100 dark:border-white/5">
+                                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                                        <i data-lucide="piggy-bank" class="w-5 h-5"></i>
+                                    </div>
+                                    <span class="text-xs font-semibold">Копилки</span>
+                                </button>
+                            </div>
+
+                            <!-- Виджет Кэшбэк и привилегии -->
+                            <div class="bg-white dark:bg-[#16161A] rounded-[28px] p-5 shadow-sm border border-gray-100 dark:border-white/5">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-alfa-red to-orange-500 text-white flex items-center justify-center font-bold shadow-sm">
+                                            %
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-sm">Кэшбэк за месяц</h3>
+                                            <p class="text-xs text-gray-500 dark:text-gray-400">Выплата 10-го числа</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span id="cashback-amount" class="font-extrabold text-lg text-emerald-500">+2 480 ₽</span>
+                                        <button onclick="openModal('cashback-modal')" class="block text-[11px] font-semibold text-alfa-red hover:underline">
+                                            Категории →
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Активные категории кэшбэка -->
+                                <div id="active-cashback-pills" class="flex flex-wrap gap-2">
+                                    <!-- Заполняется из JS -->
+                                </div>
+                            </div>
+
+                            <!-- Мини-виджет Копилок на главном экране -->
+                            <div class="bg-white dark:bg-[#16161A] rounded-[28px] p-5 shadow-sm border border-gray-100 dark:border-white/5">
+                                <div class="flex items-center justify-between mb-3.5">
+                                    <h3 class="font-bold text-base">Мои копилки</h3>
+                                    <button onclick="switchTab('goals')" class="text-xs font-semibold text-alfa-red hover:underline">Все цели</button>
+                                </div>
+                                <div id="home-goals-preview" class="space-y-3">
+                                    <!-- Заполняется из JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Правая колонка: История операций (7/12 на ПК) -->
+                        <div class="lg:col-span-7 bg-white dark:bg-[#16161A] rounded-[28px] p-5 sm:p-6 shadow-sm border border-gray-100 dark:border-white/5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                                <div>
+                                    <h3 class="font-bold text-lg tracking-tight">История операций</h3>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Нажмите на операцию для просмотра чека</p>
+                                </div>
+                                
+                                <!-- Поиск по операциям -->
+                                <div class="relative w-full sm:w-56">
+                                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                    <input type="text" id="tx-search" oninput="renderTransactions()" placeholder="Поиск..."
+                                        class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-medium outline-none focus:ring-2 focus:ring-alfa-red/40 transition-all">
+                                </div>
+                            </div>
+
+                            <!-- Фильтры операций (Pill tabs) -->
+                            <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-4 no-scrollbar">
+                                <button onclick="setTxFilter('all')" data-filter="all" class="tx-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900 text-white dark:bg-white dark:text-black transition-all whitespace-nowrap">
+                                    Все операции
+                                </button>
+                                <button onclick="setTxFilter('income')" data-filter="income" class="tx-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-[#222228] text-gray-600 dark:text-gray-300 transition-all whitespace-nowrap">
+                                    Пополнения
+                                </button>
+                                <button onclick="setTxFilter('transfer')" data-filter="transfer" class="tx-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-[#222228] text-gray-600 dark:text-gray-300 transition-all whitespace-nowrap">
+                                    Переводы
+                                </button>
+                                <button onclick="setTxFilter('purchase')" data-filter="purchase" class="tx-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-[#222228] text-gray-600 dark:text-gray-300 transition-all whitespace-nowrap">
+                                    Покупки
+                                </button>
+                            </div>
+
+                            <!-- Список транзакций -->
+                            <div id="transactions-list" class="space-y-1.5 max-h-[600px] overflow-y-auto pr-1">
+                                <!-- Заполняется динамически из JS -->
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ==================== ВКЛАДКА 2: ПЛАТЕЖИ И ПЕРЕВОДЫ ==================== -->
+                <section id="tab-payments" class="tab-content hidden space-y-6 animate-fade-in">
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="bg-white dark:bg-[#16161A] rounded-[28px] p-6 shadow-sm border border-gray-100 dark:border-white/5">
+                            <h2 class="text-xl font-bold tracking-tight mb-1">Переводы без комиссии</h2>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">По номеру телефона через СБП или на карту любого банка</p>
+
+                            <!-- Быстрые контакты -->
+                            <div class="mb-6">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-gray-400 block mb-3">Быстрый перевод контакту</span>
+                                <div class="flex gap-4 overflow-x-auto pb-2">
+                                    <button onclick="openTransferModal('Мама', '+7 (916) 442-18-90')" class="ios-btn flex flex-col items-center gap-2 min-w-[72px]">
+                                        <div class="w-14 h-14 rounded-full bg-rose-500/15 text-rose-500 font-bold text-lg flex items-center justify-center border border-rose-500/20">М</div>
+                                        <span class="text-xs font-medium">Мама</span>
+                                    </button>
+                                    <button onclick="openTransferModal('Дмитрий К.', '+7 (926) 715-33-04')" class="ios-btn flex flex-col items-center gap-2 min-w-[72px]">
+                                        <div class="w-14 h-14 rounded-full bg-blue-500/15 text-blue-500 font-bold text-lg flex items-center justify-center border border-blue-500/20">ДК</div>
+                                        <span class="text-xs font-medium">Дмитрий</span>
+                                    </button>
+                                    <button onclick="openTransferModal('Анна Смирнова', '+7 (903) 889-12-45')" class="ios-btn flex flex-col items-center gap-2 min-w-[72px]">
+                                        <div class="w-14 h-14 rounded-full bg-purple-500/15 text-purple-500 font-bold text-lg flex items-center justify-center border border-purple-500/20">АС</div>
+                                        <span class="text-xs font-medium">Анна С.</span>
+                                    </button>
+                                    <button onclick="openTransferModal('Артём Лебедев', '+7 (985) 310-67-21')" class="ios-btn flex flex-col items-center gap-2 min-w-[72px]">
+                                        <div class="w-14 h-14 rounded-full bg-amber-500/15 text-amber-500 font-bold text-lg flex items-center justify-center border border-amber-500/20">АЛ</div>
+                                        <span class="text-xs font-medium">Артём</span>
+                                    </button>
+                                    <button onclick="openTransferModal()" class="ios-btn flex flex-col items-center gap-2 min-w-[72px]">
+                                        <div class="w-14 h-14 rounded-full bg-gray-100 dark:bg-[#222228] text-gray-600 dark:text-gray-300 flex items-center justify-center">
+                                            <i data-lucide="plus" class="w-6 h-6"></i>
+                                        </div>
+                                        <span class="text-xs font-medium">Новый</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Способы перевода -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <button onclick="openTransferModal('', '', 'phone')" class="ios-btn flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-[#1E1E24] hover:bg-gray-100 dark:hover:bg-[#26262E] text-left transition-all">
+                                    <div class="w-12 h-12 rounded-2xl bg-alfa-red/15 text-alfa-red flex items-center justify-center shrink-0">
+                                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">По номеру телефона</h4>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Мгновенно через СБП</p>
+                                    </div>
+                                </button>
+
+                                <button onclick="openTransferModal('', '', 'card')" class="ios-btn flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-[#1E1E24] hover:bg-gray-100 dark:hover:bg-[#26262E] text-left transition-all">
+                                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0">
+                                        <i data-lucide="credit-card" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">По номеру карты</h4>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">МИР, Visa, Mastercard</p>
+                                    </div>
+                                </button>
+
+                                <button onclick="switchTab('goals')" class="ios-btn flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-[#1E1E24] hover:bg-gray-100 dark:hover:bg-[#26262E] text-left transition-all">
+                                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+                                        <i data-lucide="piggy-bank" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">На свою копилку</h4>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Пополнение целей</p>
+                                    </div>
+                                </button>
+
+                                <button onclick="openModal('topup-modal')" class="ios-btn flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-[#1E1E24] hover:bg-gray-100 dark:hover:bg-[#26262E] text-left transition-all">
+                                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                                        <i data-lucide="arrow-down-left" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">Пополнить с другой карты</h4>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Без комиссии от 100 ₽</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Оплата услуг -->
+                        <div class="bg-white dark:bg-[#16161A] rounded-[28px] p-6 shadow-sm border border-gray-100 dark:border-white/5">
+                            <h3 class="font-bold text-lg mb-4">Оплата услуг</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <button onclick="openServicePay('Мобильная связь', '📱')" class="ios-btn p-4 rounded-2xl bg-gray-50 dark:bg-[#1E1E24] flex flex-col items-center gap-2 text-center">
+                                    <span class="text-2xl">📱</span>
+                                    <span class="text-xs font-semibold">Мобильная связь</span>
+                                </button>
+                                <button onclick="openServicePay('ЖКХ и Интернет', '🏠')" class="ios-btn p-4 rounded-2xl bg-gray-50 dark:bg-[#1E1E24] flex flex-col items-center gap-2 text-center">
+                                    <span class="text-2xl">🏠</span>
+                                    <span class="text-xs font-semibold">ЖКХ и Дом</span>
+                                </button>
+                                <button onclick="openServicePay('Транспорт и Парковка', '🚇')" class="ios-btn p-4 rounded-2xl bg-gray-50 dark:bg-[#1E1E24] flex flex-col items-center gap-2 text-center">
+                                    <span class="text-2xl">🚇</span>
+                                    <span class="text-xs font-semibold">Транспорт</span>
+                                </button>
+                                <button onclick="openServicePay('Подписки и Кино', '🎬')" class="ios-btn p-4 rounded-2xl bg-gray-50 dark:bg-[#1E1E24] flex flex-col items-center gap-2 text-center">
+                                    <span class="text-2xl">🎬</span>
+                                    <span class="text-xs font-semibold">Подписки</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== ВКЛАДКА 3: КОПИЛКИ (ЦЕЛИ) ==================== -->
+                <section id="tab-goals" class="tab-content hidden space-y-6 animate-fade-in">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold tracking-tight">Копилки и цели</h2>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Накопительные счета до 16% годовых на остаток</p>
+                        </div>
+                        <button onclick="openModal('create-goal-modal')" class="ios-btn flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-alfa-red text-white font-semibold text-sm shadow-lg shadow-alfa-red/25">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Новая копилка</span>
+                        </button>
+                    </div>
+
+                    <!-- Общий баланс в копилках -->
+                    <div class="bg-gradient-to-r from-[#1A1A20] to-[#2B1416] text-white rounded-[28px] p-6 border border-white/10 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-gray-300 font-medium">Всего накоплено в копилках</span>
+                            <div id="total-goals-balance" class="text-3xl font-extrabold mt-1">115 000,00 ₽</div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-2xl">
+                            <i data-lucide="trending-up" class="w-5 h-5 text-emerald-400"></i>
+                            <div class="text-xs">
+                                <span class="text-gray-300 block">Ставка по Альфа-Счету</span>
+                                <span class="font-bold text-emerald-400">16.0% годовых</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Сетка копилок -->
+                    <div id="goals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- Карточки копилок генерируются из JS -->
+                    </div>
+                </section>
+
+                <!-- ==================== ВКЛАДКА 4: АНАЛИТИКА РАСХОДОВ ==================== -->
+                <section id="tab-analytics" class="tab-content hidden space-y-6 animate-fade-in">
+                    <div class="max-w-4xl mx-auto space-y-6">
+                        <div class="bg-white dark:bg-[#16161A] rounded-[28px] p-6 shadow-sm border border-gray-100 dark:border-white/5">
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <h2 class="text-xl font-bold tracking-tight">Аналитика трат</h2>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Статистика расходов по категориям</p>
+                                </div>
+                                <span class="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-semibold">Текущий месяц</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                                <!-- Круговая диаграмма (CSS Conic Gradient) -->
+                                <div class="flex flex-col items-center justify-center">
+                                    <div id="analytics-donut" class="relative w-56 h-56 rounded-full flex items-center justify-center shadow-inner transition-all duration-500" style="background: conic-gradient(#EF3124 0% 45%, #3B82F6 45% 75%, #10B981 75% 100%);">
+                                        <div class="w-40 h-40 rounded-full bg-white dark:bg-[#16161A] flex flex-col items-center justify-center text-center p-3 shadow-sm">
+                                            <span class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Всего трат</span>
+                                            <span id="analytics-total-spent" class="text-xl font-extrabold mt-0.5">0 ₽</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Легенда и прогресс-бары по категориям -->
+                                <div id="analytics-breakdown" class="space-y-4">
+                                    <!-- Заполняется из JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== ВКЛАДКА 5: НАСТРОЙКИ И ПРОФИЛЬ ==================== -->
+                <section id="tab-settings" class="tab-content hidden space-y-6 animate-fade-in">
+                    <div class="max-w-2xl mx-auto space-y-5">
+                        
+                        <!-- Карточка профиля -->
+                        <div class="bg-white dark:bg-[#16161A] rounded-[28px] p-6 shadow-sm border border-gray-100 dark:border-white/5 flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-alfa-red to-orange-500 flex items-center justify-center text-white text-2xl font-bold shadow-md" id="settings-avatar">
+                                А
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold" id="settings-username">Александр</h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Клиент Альфа-Банка • Пакет «Alfa Only»</p>
+                            </div>
+                            <button onclick="openModal('edit-name-modal')" class="ios-btn px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-semibold">
+                                Изменить
+                            </button>
+                        </div>
+
+                        <!-- Управление картой и безопасностью -->
+                        <div class="bg-white dark:bg-[#16161A] rounded-[28px] overflow-hidden shadow-sm border border-gray-100 dark:border-white/5 divide-y divide-gray-100 dark:divide-white/5">
+                            
+                            <!-- Заморозка карты -->
+                            <div class="p-5 flex items-center justify-between">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-2xl bg-blue-500/15 text-blue-500 flex items-center justify-center">
+                                        <i data-lucide="snowflake" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-sm">Заморозить Альфа-Карту</h4>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Временная блокировка платежей и переводов</p>
+                                    </div>
+                                </div>
+                                <button id="freeze-toggle-btn" onclick="toggleFreezeCard()" class="ios-btn px-4 py-2 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-bold">
+                                    Заморозить
+                                </button>
+                            </div>
+
+                            <!-- Смена PIN-кода -->
+                            <div class="p-5 flex items-center justify-between">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                                        <i data-lucide="key-round" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-sm">Изменить PIN-код входа</h4>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">4-значный код для разблокировки приложения</p>
+                                    </div>
+                                </div>
+                                <button onclick="openModal('change-pin-modal')" class="ios-btn px-4 py-2 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-bold">
+                                    Сменить
+                                </button>
+                            </div>
+
+                            <!-- Темная / Светлая тема -->
+                            <div class="p-5 flex items-center justify-between">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-2xl bg-purple-500/15 text-purple-500 flex items-center justify-center">
+                                        <i data-lucide="palette" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-sm">Тема оформления</h4>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Переключение между тёмной и светлой темой</p>
+                                    </div>
+                                </div>
+                                <button onclick="toggleTheme()" class="ios-btn px-4 py-2 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-bold">
+                                    Переключить
+                                </button>
+                            </div>
+
+                            <!-- Сброс демо-данных -->
+                            <div class="p-5 flex items-center justify-between">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-2xl bg-alfa-red/15 text-alfa-red flex items-center justify-center">
+                                        <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-sm text-alfa-red">Сбросить все данные</h4>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Вернуть начальный баланс, операции и выйти</p>
+                                    </div>
+                                </div>
+                                <button onclick="openModal('reset-pin-modal')" class="ios-btn px-4 py-2 rounded-xl bg-alfa-red/15 text-alfa-red text-xs font-bold">
+                                    Сбросить
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Нижняя панель навигации в стиле iOS Tab Bar (для мобильных и планшетов < lg) -->
+        <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-light dark:glass-dark border-t border-gray-200/70 dark:border-white/10 pb-safe px-2 pt-2">
+            <div class="max-w-md mx-auto grid grid-cols-5 items-center">
+                <button onclick="switchTab('home')" data-nav="home" class="nav-btn-mobile flex flex-col items-center gap-1 py-1 text-alfa-red">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-semibold">Главный</span>
+                </button>
+                <button onclick="switchTab('payments')" data-nav="payments" class="nav-btn-mobile flex flex-col items-center gap-1 py-1 text-gray-500 dark:text-gray-400">
+                    <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-semibold">Платежи</span>
+                </button>
+                <button onclick="switchTab('goals')" data-nav="goals" class="nav-btn-mobile flex flex-col items-center gap-1 py-1 text-gray-500 dark:text-gray-400">
+                    <i data-lucide="piggy-bank" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-semibold">Копилки</span>
+                </button>
+                <button onclick="switchTab('analytics')" data-nav="analytics" class="nav-btn-mobile flex flex-col items-center gap-1 py-1 text-gray-500 dark:text-gray-400">
+                    <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-semibold">Аналитика</span>
+                </button>
+                <button onclick="switchTab('settings')" data-nav="settings" class="nav-btn-mobile flex flex-col items-center gap-1 py-1 text-gray-500 dark:text-gray-400">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-semibold">Профиль</span>
+                </button>
+            </div>
+        </nav>
+
+    </div>
+
+
+    <!-- ==================== МОДАЛЬНЫЕ ОКНА (iOS Bottom Sheets / Desktop Modals) ==================== -->
+    <div id="modal-backdrop" onclick="closeAllModals()" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"></div>
+
+    <!-- 1. Модалка: Перевод денег -->
+    <div id="transfer-modal" class="modal-box fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 w-full sm:max-w-md bg-white dark:bg-[#18181D] rounded-t-[32px] sm:rounded-[32px] p-6 pb-safe shadow-2xl border border-gray-100 dark:border-white/10 hidden">
+        <div class="w-10 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-5 sm:hidden"></div>
+        <div class="flex items-center justify-between mb-5">
+            <h3 class="text-xl font-bold">Перевод средств</h3>
+            <button onclick="closeAllModals()" class="p-2 rounded-full bg-gray-100 dark:bg-[#25252C] text-gray-500">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Переключатель типа перевода -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-gray-100 dark:bg-[#222228]">
+                <button id="t-type-phone" onclick="setTransferType('phone')" class="py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#16161A] shadow-sm transition-all">По телефону</button>
+                <button id="t-type-card" onclick="setTransferType('card')" class="py-2 rounded-xl text-xs font-bold text-gray-500 transition-all">По номеру карты</button>
+            </div>
+
+            <div>
+                <label id="transfer-target-label" class="block text-xs font-semibold text-gray-400 mb-1.5">Номер телефона получателя</label>
+                <input type="text" id="transfer-recipient" placeholder="+7 (999) 000-00-00"
+                    class="w-full px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-[#222228] outline-none focus:ring-2 focus:ring-alfa-red font-medium text-sm">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-1.5">Имя получателя (необязательно)</label>
+                <input type="text" id="transfer-name" placeholder="Иван И."
+                    class="w-full px-4 py-3 rounded-2xl bg-gray-100 dark:bg-[#222228] outline-none focus:ring-2 focus:ring-alfa-red font-medium text-sm">
+            </div>
+
+            <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                    <span class="font-semibold text-gray-400">Сумма перевода (₽)</span>
+                    <span class="text-gray-400">Доступно: <strong id="modal-avail-balance" class="text-gray-700 dark:text-gray-200">0 ₽</strong></span>
+                </div>
+                <input type="number" id="transfer-amount" placeholder="1 000" min="1"
+                    class="w-full px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-[#222228] outline-none focus:ring-2 focus:ring-alfa-red font-extrabold text-2xl">
+                
+                <!-- Быстрые суммы -->
+                <div class="flex gap-2 mt-2.5">
+                    <button onclick="document.getElementById('transfer-amount').value = 500" class="px-3 py-1 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-semibold hover:bg-alfa-red/15 hover:text-alfa-red transition-colors">+500 ₽</button>
+                    <button onclick="document.getElementById('transfer-amount').value = 1000" class="px-3 py-1 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-semibold hover:bg-alfa-red/15 hover:text-alfa-red transition-colors">+1 000 ₽</button>
+                    <button onclick="document.getElementById('transfer-amount').value = 5000" class="px-3 py-1 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-semibold hover:bg-alfa-red/15 hover:text-alfa-red transition-colors">+5 000 ₽</button>
+                </div>
+            </div>
+
+            <button onclick="executeTransfer()" class="ios-btn w-full py-4 rounded-2xl bg-alfa-red hover:bg-alfa-darkRed text-white font-bold text-base shadow-lg shadow-alfa-red/25 mt-2">
+                Перевести без комиссии
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. Модалка: Пополнение счета -->
+    <div id="topup-modal" class="modal-box fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 w-full sm:max-w-md bg-white dark:bg-[#18181D] rounded-t-[32px] sm:rounded-[32px] p-6 pb-safe shadow-2xl border border-gray-100 dark:border-white/10 hidden">
+        <div class="w-10 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-5 sm:hidden"></div>
+        <div class="flex items-center justify-between mb-5">
+            <h3 class="text-xl font-bold">Пополнить Альфа-Карту</h3>
+            <button onclick="closeAllModals()" class="p-2 rounded-full bg-gray-100 dark:bg-[#25252C] text-gray-500">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <div class="space-y-4">
+            <div class="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#222228] flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center font-bold">СБП</div>
+                <div>
+                    <p class="text-sm font-bold">С моего счета в другом банке</p>
+                    <p class="text-xs text-gray-400">Мгновенное зачисление без комиссии</p>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-1.5">Сумма пополнения (₽)</label>
+                <input type="number" id="topup-amount" placeholder="5 000" min="10"
+                    class="w-full px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-[#222228] outline-none focus:ring-2 focus:ring-emerald-500 font-extrabold text-2xl">
+                <div class="flex gap-2 mt-2.5">
+                    <button onclick="document.getElementById('topup-amount').value = 1000" class="px-3 py-1 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-semibold">1 000 ₽</button>
+                    <button onclick="document.getElementById('topup-amount').value = 10000" class="px-3 py-1 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-semibold">10 000 ₽</button>
+                    <button onclick="document.getElementById('topup-amount').value = 50000" class="px-3 py-1 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-semibold">50 000 ₽</button>
+                </div>
+            </div>
+
+            <button onclick="executeTopup()" class="ios-btn w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base shadow-lg shadow-emerald-500/25">
+                Пополнить счет
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. Модалка: Оплата услуг -->
+    <div id="pay-service-modal" class="modal-box fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 w-full sm:max-w-md bg-white dark:bg-[#18181D] rounded-t-[32px] sm:rounded-[32px] p-6 pb-safe shadow-2xl border border-gray-100 dark:border-white/10 hidden">
+        <div class="w-10 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-5 sm:hidden"></div>
+        <div class="flex items-center justify-between mb-5">
+            <h3 class="text-xl font-bold" id="service-modal-title">Оплата по QR / Услуги</h3>
+            <button onclick="closeAllModals()" class="p-2 rounded-full bg-gray-100 dark:bg-[#25252C] text-gray-500">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-1.5">Назначение / Получатель</label>
+                <input type="text" id="service-name-input" value="Мобильная связь МТС"
+                    class="w-full px-4 py-3 rounded-2xl bg-gray-100 dark:bg-[#222228] outline-none font-medium text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-1.5">Сумма оплаты (₽)</label>
+                <input type="number" id="service-amount-input" placeholder="650"
+                    class="w-full px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-[#222228] outline-none focus:ring-2 focus:ring-alfa-red font-extrabold text-2xl">
+            </div>
+            <button onclick="executeServicePayment()" class="ios-btn w-full py-4 rounded-2xl bg-alfa-red text-white font-bold text-base shadow-lg shadow-alfa-red/25">
+                Оплатить
+            </button>
+        </div>
+    </div>
+
+    <!-- 4. Модалка: Создание новой копилки -->
+    <div id="create-goal-modal" class="modal-box fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 w-full sm:max-w-md bg-white dark:bg-[#18181D] rounded-t-[32px] sm:rounded-[32px] p-6 pb-safe shadow-2xl border border-gray-100 dark:border-white/10 hidden">
+        <div class="w-10 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-5 sm:hidden"></div>
+        <div class="flex items-center justify-between mb-5">
+            <h3 class="text-xl font-bold">Новая копилка</h3>
+            <button onclick="closeAllModals()" class="p-2 rounded-full bg-gray-100 dark:bg-[#25252C] text-gray-500">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-2">Выберите иконку</label>
+                <div class="flex gap-2.5 overflow-x-auto pb-1" id="goal-emoji-picker">
+                    <button type="button" onclick="selectGoalEmoji('✈️', this)" class="goal-emoji-btn w-11 h-11 rounded-2xl bg-alfa-red/15 border-2 border-alfa-red text-xl flex items-center justify-center shrink-0">✈️</button>
+                    <button type="button" onclick="selectGoalEmoji('🚗', this)" class="goal-emoji-btn w-11 h-11 rounded-2xl bg-gray-100 dark:bg-[#222228] border-2 border-transparent text-xl flex items-center justify-center shrink-0">🚗</button>
+                    <button type="button" onclick="selectGoalEmoji('💻', this)" class="goal-emoji-btn w-11 h-11 rounded-2xl bg-gray-100 dark:bg-[#222228] border-2 border-transparent text-xl flex items-center justify-center shrink-0">💻</button>
+                    <button type="button" onclick="selectGoalEmoji('🏠', this)" class="goal-emoji-btn w-11 h-11 rounded-2xl bg-gray-100 dark:bg-[#222228] border-2 border-transparent text-xl flex items-center justify-center shrink-0">🏠</button>
+                    <button type="button" onclick="selectGoalEmoji('🛡️', this)" class="goal-emoji-btn w-11 h-11 rounded-2xl bg-gray-100 dark:bg-[#222228] border-2 border-transparent text-xl flex items-center justify-center shrink-0">🛡️</button>
+                    <button type="button" onclick="selectGoalEmoji('🎁', this)" class="goal-emoji-btn w-11 h-11 rounded-2xl bg-gray-100 dark:bg-[#222228] border-2 border-transparent text-xl flex items-center justify-center shrink-0">🎁</button>
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-1.5">Название цели</label>
+                <input type="text" id="new-goal-title" placeholder="Например, Отпуск в Сочи"
+                    class="w-full px-4 py-3 rounded-2xl bg-gray-100 dark:bg-[#222228] outline-none font-medium text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-1.5">Целевая сумма (₽)</label>
+                <input type="number" id="new-goal-target" placeholder="150 000" min="100"
+                    class="w-full px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-[#222228] outline-none font-extrabold text-xl">
+            </div>
+            <button onclick="createNewGoal()" class="ios-btn w-full py-4 rounded-2xl bg-alfa-red text-white font-bold text-base shadow-lg shadow-alfa-red/25">
+                Открыть копилку
+            </button>
+        </div>
+    </div>
+
+    <!-- 5. Модалка: Пополнение / Снятие с копилки -->
+    <div id="goal-action-modal" class="modal-box fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 w-full sm:max-w-md bg-white dark:bg-[#18181D] rounded-t-[32px] sm:rounded-[32px] p-6 pb-safe shadow-2xl border border-gray-100 dark:border-white/10 hidden">
+        <div class="w-10 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-5 sm:hidden"></div>
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold" id="goal-action-title">Копилка</h3>
+            <button onclick="closeAllModals()" class="p-2 rounded-full bg-gray-100 dark:bg-[#25252C] text-gray-500">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-4" id="goal-action-subtitle">Текущий баланс: 0 ₽</p>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-1.5">Сумма операции (₽)</label>
+                <input type="number" id="goal-action-amount" placeholder="2 000" min="1"
+                    class="w-full px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-[#222228] outline-none focus:ring-2 focus:ring-alfa-red font-extrabold text-2xl">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="processGoalTransaction('deposit')" class="ios-btn py-3.5 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-md shadow-emerald-500/20">
+                    Пополнить с карты
+                </button>
+                <button onclick="processGoalTransaction('withdraw')" class="ios-btn py-3.5 rounded-2xl bg-gray-100 dark:bg-[#25252C] font-bold text-sm">
+                    Снять на карту
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Модалка: Детальный чек транзакции -->
+    <div id="receipt-modal" class="modal-box fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 w-full sm:max-w-sm bg-white dark:bg-[#18181D] rounded-t-[32px] sm:rounded-[32px] p-6 pb-safe shadow-2xl border border-gray-100 dark:border-white/10 hidden">
+        <div class="w-10 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-5 sm:hidden"></div>
+        <div class="flex flex-col items-center text-center pt-2 pb-4 border-b border-dashed border-gray-200 dark:border-white/10">
+            <div id="receipt-icon" class="w-16 h-16 rounded-3xl bg-gray-100 dark:bg-[#222228] flex items-center justify-center text-3xl mb-3">
+                🛒
+            </div>
+            <h4 id="receipt-title" class="font-bold text-lg">Азбука Вкуса</h4>
+            <p id="receipt-category" class="text-xs text-gray-400 mt-0.5">Супермаркеты</p>
+            <div id="receipt-amount" class="text-3xl font-extrabold mt-3">-2 450,00 ₽</div>
+            <span class="mt-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-[11px] font-bold">Исполнено</span>
+        </div>
+
+        <div class="py-4 space-y-2.5 text-xs">
+            <div class="flex justify-between">
+                <span class="text-gray-400">Дата и время</span>
+                <span id="receipt-date" class="font-semibold">Сегодня, 14:22</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400">Карта списания</span>
+                <span class="font-semibold">Альфа-Карта •• 4819</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400">Кэшбэк</span>
+                <span id="receipt-cashback" class="font-semibold text-emerald-500">+122 ₽</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400">Номер квитанции</span>
+                <span id="receipt-id" class="font-mono text-gray-500">#AF-948210</span>
+            </div>
+        </div>
+
+        <button onclick="closeAllModals()" class="ios-btn w-full py-3.5 rounded-2xl bg-gray-100 dark:bg-[#25252C] font-bold text-sm mt-2">
+            Закрыть чек
+        </button>
+    </div>
+
+    <!-- 7. Модалка: Успешная операция (Apple Pay Checkmark Animation) -->
+    <div id="success-modal" class="modal-box fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 w-full sm:max-w-sm bg-white dark:bg-[#18181D] rounded-t-[32px] sm:rounded-[32px] p-8 pb-safe shadow-2xl border border-gray-100 dark:border-white/10 hidden text-center">
+        <div class="w-20 h-20 mx-auto mb-4">
+            <svg class="w-full h-full" viewBox="0 0 52 52">
+                <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none"/>
+                <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+        </div>
+        <h3 id="success-title" class="text-xl font-bold mb-1">Перевод выполнен</h3>
+        <p id="success-desc" class="text-sm text-gray-500 dark:text-gray-400 mb-6">Средства мгновенно отправлены получателю</p>
+        <button onclick="closeAllModals()" class="ios-btn w-full py-3.5 rounded-2xl bg-alfa-red text-white font-bold text-sm">
+            Готово
+        </button>
+    </div>
+
+    <!-- 8. Модалка: Выбор категорий кэшбэка -->
+    <div id="cashback-modal" class="modal-box fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 w-full sm:max-w-md bg-white dark:bg-[#18181D] rounded-t-[32px] sm:rounded-[32px] p-6 pb-safe shadow-2xl border border-gray-100 dark:border-white/10 hidden">
+        <div class="w-10 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mb-5 sm:hidden"></div>
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h3 class="text-lg font-bold">Категории кэшбэка</h3>
+                <p class="text-xs text-gray-400">Выберите до 3 категорий на этот месяц</p>
+            </div>
+            <button onclick="closeAllModals()" class="p-2 rounded-full bg-gray-100 dark:bg-[#25252C] text-gray-500">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <div id="cashback-choices-list" class="space-y-2.5 mb-5">
+            <!-- Заполняется из JS -->
+        </div>
+        <button onclick="closeAllModals()" class="ios-btn w-full py-3.5 rounded-2xl bg-alfa-red text-white font-bold text-sm">
+            Сохранить выбор
+        </button>
+    </div>
+
+    <!-- 9. Модалка: Смена PIN-кода -->
+    <div id="change-pin-modal" class="modal-box fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 w-full sm:max-w-sm bg-white dark:bg-[#18181D] rounded-t-[32px] sm:rounded-[32px] p-6 pb-safe shadow-2xl border border-gray-100 dark:border-white/10 hidden">
+        <h3 class="text-lg font-bold mb-2">Новый PIN-код</h3>
+        <p class="text-xs text-gray-400 mb-4">Введите новый 4-значный код для входа в банк</p>
+        <input type="password" inputmode="numeric" maxlength="4" id="new-pin-input" placeholder="••••"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+            class="w-full px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-[#222228] text-center font-bold text-2xl tracking-[0.6em] outline-none mb-4">
+        <div class="grid grid-cols-2 gap-3">
+            <button onclick="closeAllModals()" class="py-3 rounded-2xl bg-gray-100 dark:bg-[#25252C] font-semibold text-sm">Отмена</button>
+            <button onclick="saveNewPin()" class="py-3 rounded-2xl bg-alfa-red text-white font-semibold text-sm">Сохранить</button>
+        </div>
+    </div>
+
+    <!-- 10. Модалка: Изменение имени -->
+    <div id="edit-name-modal" class="modal-box fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 w-full sm:max-w-sm bg-white dark:bg-[#18181D] rounded-t-[32px] sm:rounded-[32px] p-6 pb-safe shadow-2xl border border-gray-100 dark:border-white/10 hidden">
+        <h3 class="text-lg font-bold mb-2">Изменить имя</h3>
+        <input type="text" id="edit-name-input" maxlength="24"
+            class="w-full px-4 py-3 rounded-2xl bg-gray-100 dark:bg-[#222228] font-medium text-sm outline-none mb-4">
+        <div class="grid grid-cols-2 gap-3">
+            <button onclick="closeAllModals()" class="py-3 rounded-2xl bg-gray-100 dark:bg-[#25252C] font-semibold text-sm">Отмена</button>
+            <button onclick="saveNewName()" class="py-3 rounded-2xl bg-alfa-red text-white font-semibold text-sm">Сохранить</button>
+        </div>
+    </div>
+
+    <!-- 11. Модалка: Сброс демо-данных -->
+    <div id="reset-pin-modal" class="modal-box fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 z-50 w-full sm:max-w-sm bg-white dark:bg-[#18181D] rounded-t-[32px] sm:rounded-[32px] p-6 pb-safe shadow-2xl border border-gray-100 dark:border-white/10 hidden text-center">
+        <div class="w-12 h-12 rounded-2xl bg-alfa-red/15 text-alfa-red flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-bold mb-1">Сбросить данные профиля?</h3>
+        <p class="text-xs text-gray-400 mb-5">Текущий PIN-код, баланс и история будут сброшены к начальным значениям.</p>
+        <div class="grid grid-cols-2 gap-3">
+            <button onclick="closeAllModals()" class="py-3 rounded-2xl bg-gray-100 dark:bg-[#25252C] font-semibold text-sm">Отмена</button>
+            <button onclick="hardResetApp()" class="py-3 rounded-2xl bg-alfa-red text-white font-semibold text-sm">Сбросить</button>
+        </div>
+    </div>
+
+
+    <!-- ==================== ЛОГИКА ПРИЛОЖЕНИЯ (JAVASCRIPT) ==================== -->
+    <script>
+        // Ключ хранения в localStorage
+        const STORAGE_KEY = 'alfa_bank_apple_v1';
+
+        // Начальные демо-данные
+        const DEFAULT_STATE = {
+            user: null, // { name: 'Александр', pin: '1234' }
+            balance: 148560.00,
+            cashback: 2480,
+            cardFrozen: false,
+            hideBalance: false,
+            showCardSecrets: false,
+            theme: 'dark',
+            selectedCashbackIds: ['supermarkets', 'taxi', 'cafes'],
+            cashbackOptions: [
+                { id: 'supermarkets', title: 'Супермаркеты', percent: '5%', icon: '🛒' },
+                { id: 'taxi', title: 'Такси и каршеринг', percent: '7%', icon: '🚕' },
+                { id: 'cafes', title: 'Кафе и рестораны', percent: '5%', icon: '☕' },
+                { id: 'tech', title: 'Техника и Apple', percent: '3%', icon: '📱' },
+                { id: 'all', title: 'На все покупки', percent: '1.5%', icon: '💳' }
+            ],
+            goals: [
+                { id: 'g1', title: 'Новый MacBook Pro', emoji: '💻', current: 85000, target: 190000 },
+                { id: 'g2', title: 'Путешествие в горы', emoji: '✈️', current: 30000, target: 80000 }
+            ],
+            transactions: [
+                { id: 'AF-88412', title: 'Азбука Вкуса', category: 'Супермаркеты', type: 'purchase', amount: -3420, date: 'Сегодня, 15:10', icon: '🛒', cashback: 171 },
+                { id: 'AF-88390', title: 'Пополнение через СБП', category: 'Переводы', type: 'income', amount: 45000, date: 'Сегодня, 11:30', icon: '💸', cashback: 0 },
+                { id: 'AF-88341', title: 'Яндекс Go', category: 'Такси', type: 'purchase', amount: -680, date: 'Вчера, 21:45', icon: '🚕', cashback: 47 },
+                { id: 'AF-88299', title: 'Дмитрий К.', category: 'Перевод по СБП', type: 'transfer', amount: -2500, date: 'Вчера, 16:12', icon: '👤', cashback: 0 },
+                { id: 'AF-88210', title: 'Surf Coffee', category: 'Кафе и рестораны', type: 'purchase', amount: -590, date: '5 дек, 10:05', icon: '☕', cashback: 29 },
+                { id: 'AF-88104', title: 'Зарплата (Аванс)', category: 'Зачисления', type: 'income', amount: 112000, date: '1 дек, 14:00', icon: '🏦', cashback: 0 }
+            ]
+        };
+
+        let appState = loadState();
+        let enteredPin = '';
+        let currentTxFilter = 'all';
+        let currentTransferType = 'phone';
+        let selectedGoalEmoji = '✈️';
+        let activeGoalId = null;
+
+        // Загрузка состояния из localStorage
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+                return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(raw) };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+
+        // Сохранение состояния
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('Ошибка сохранения:', e);
+            }
+        }
+
+        // Форматирование валюты в российский стандарт
+        function formatMoney(num) {
+            return new Intl.NumberFormat('ru-RU', {
+                minimumFractionDigits: num % 1 === 0 ? 0 : 2,
+                maximumFractionDigits: 2
+            }).format(num) + ' ₽';
+        }
+
+        // Инициализация при загрузке
+        window.addEventListener('DOMContentLoaded', () => {
+            applyTheme(appState.theme);
+            lucide.createIcons();
+
+            if (!appState.user) {
+                document.getElementById('register-view').classList.remove('hidden');
+            } else {
+                setupPinScreen();
+            }
+
+            // Поддержка ввода PIN с физической клавиатуры на ПК
+            document.addEventListener('keydown', (e) => {
+                const authVisible = !document.getElementById('auth-screen').classList.contains('hidden');
+                const pinVisible = !document.getElementById('pin-view').classList.contains('hidden');
+                if (authVisible && pinVisible) {
+                    if (e.key >= '0' && e.key <= '9') pressPinDigit(e.key);
+                    if (e.key === 'Backspace') backspacePin();
+                }
+            });
+        });
+
+        // ==================== ТЕМА ОФОРМЛЕНИЯ ====================
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            if (theme === 'dark') {
+                html.classList.add('dark');
+            } else {
+                html.classList.remove('dark');
+            }
+            appState.theme = theme;
+            saveState();
+        }
+
+        function toggleTheme() {
+            const nextTheme = appState.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme);
+            showToast(nextTheme === 'dark' ? 'Включена тёмная тема' : 'Включена светлая тема', 'moon');
+        }
+
+        // ==================== РЕГИСТРАЦИЯ И PIN-КОД ====================
+        function completeRegistration() {
+            const nameInput = document.getElementById('reg-name').value.trim();
+            const pinInput = document.getElementById('reg-pin').value.trim();
+            const errEl = document.getElementById('reg-error');
+
+            if (!nameInput) {
+                errEl.textContent = 'Пожалуйста, введите ваше имя';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (pinInput.length !== 4) {
+                errEl.textContent = 'PIN-код должен состоять ровно из 4 цифр';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            appState.user = { name: nameInput, pin: pinInput };
+            saveState();
+            unlockApp();
+            showToast(`Добро пожаловать, ${nameInput}!`, 'sparkles');
+        }
+
+        function setupPinScreen() {
+            document.getElementById('register-view').classList.add('hidden');
+            document.getElementById('pin-view').classList.remove('hidden');
+            const name = appState.user.name;
+            document.getElementById('pin-greeting').textContent = `Здравствуйте, ${name}`;
+            document.getElementById('pin-avatar-letter').textContent = name.charAt(0).toUpperCase();
+            enteredPin = '';
+            updatePinDots();
+        }
+
+        function pressPinDigit(digit) {
+            if (enteredPin.length >= 4) return;
+            enteredPin += digit;
+            updatePinDots();
+
+            if (enteredPin.length === 4) {
+                setTimeout(() => {
+                    if (enteredPin === appState.user.pin) {
+                        unlockApp();
+                    } else {
+                        // Эффект встряхивания при неверном PIN
+                        const dotsContainer = document.getElementById('pin-dots');
+                        const sub = document.getElementById('pin-subtitle');
+                        dotsContainer.classList.add('animate-shake');
+                        sub.textContent = 'Неверный PIN-код. Попробуйте снова';
+                        sub.classList.add('text-alfa-red');
+
+                        setTimeout(() => {
+                            dotsContainer.classList.remove('animate-shake');
+                            enteredPin = '';
+                            updatePinDots();
+                            sub.textContent = 'Введите код доступа';
+                            sub.classList.remove('text-alfa-red');
+                        }, 550);
+                    }
+                }, 140);
+            }
+        }
+
+        function backspacePin() {
+            if (enteredPin.length > 0) {
+                enteredPin = enteredPin.slice(0, -1);
+                updatePinDots();
+            }
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('.pin-dot');
+            dots.forEach((dot, idx) => {
+                if (idx < enteredPin.length) {
+                    dot.classList.add('bg-alfa-red', 'border-alfa-red', 'scale-110');
+                    dot.classList.remove('border-gray-300', 'dark:border-gray-600');
+                } else {
+                    dot.classList.remove('bg-alfa-red', 'border-alfa-red', 'scale-110');
+                    dot.classList.add('border-gray-300', 'dark:border-gray-600');
+                }
+            });
+        }
+
+        function unlockApp() {
+            const authScreen = document.getElementById('auth-screen');
+            const mainApp = document.getElementById('main-app');
+            authScreen.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                authScreen.classList.add('hidden');
+                mainApp.classList.remove('hidden');
+                renderAll();
+            }, 250);
+        }
+
+        function lockApp() {
+            const authScreen = document.getElementById('auth-screen');
+            const mainApp = document.getElementById('main-app');
+            mainApp.classList.add('hidden');
+            authScreen.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+            setupPinScreen();
+        }
+
+        // ==================== НАВИГАЦИЯ ПО ВКЛАДКАМ ====================
+        function switchTab(tabName) {
+            // Скрыть все вкладки
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // Обновление стилей десктопного сайдбара
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === tabName) {
+                    btn.classList.add('bg-alfa-red/10', 'text-alfa-red');
+                    btn.classList.remove('text-gray-600', 'dark:text-gray-400');
+                } else {
+                    btn.classList.remove('bg-alfa-red/10', 'text-alfa-red');
+                    btn.classList.add('text-gray-600', 'dark:text-gray-400');
+                }
+            });
+
+            // Обновление стилей мобильного Tab Bar
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                if (btn.dataset.nav === tabName) {
+                    btn.classList.add('text-alfa-red');
+                    btn.classList.remove('text-gray-500', 'dark:text-gray-400');
+                } else {
+                    btn.classList.remove('text-alfa-red');
+                    btn.classList.add('text-gray-500', 'dark:text-gray-400');
+                }
+            });
+
+            if (tabName === 'analytics') renderAnalytics();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== РЕНДЕРИНГ ИНТЕРФЕЙСА ====================
+        function renderAll() {
+            const name = appState.user?.name || 'Клиент';
+            const letter = name.charAt(0).toUpperCase();
+
+            document.getElementById('header-username').textContent = name;
+            document.getElementById('header-avatar').textContent = letter;
+            document.getElementById('settings-username').textContent = name;
+            document.getElementById('settings-avatar').textContent = letter;
+
+            // Баланс карты
+            const balEl = document.getElementById('card-balance-display');
+            balEl.textContent = appState.hideBalance ? '••• ••• ₽' : formatMoney(appState.balance);
+            document.getElementById('modal-avail-balance').textContent = formatMoney(appState.balance);
+
+            // Иконка глазика
+            document.getElementById('eye-icon-open').classList.toggle('hidden', appState.hideBalance);
+            document.getElementById('eye-icon-closed').classList.toggle('hidden', !appState.hideBalance);
+
+            // Состояние заморозки карты
+            const cardEl = document.getElementById('alfa-card');
+            const frozenOverlay = document.getElementById('frozen-overlay');
+            const freezeBtn = document.getElementById('freeze-toggle-btn');
+            const statusBadge = document.getElementById('card-status-badge');
+
+            if (appState.cardFrozen) {
+                cardEl.classList.add('alfa-card-frozen');
+                frozenOverlay.classList.remove('hidden');
+                freezeBtn.textContent = 'Разморозить';
+                statusBadge.textContent = 'Заморожена';
+            } else {
+                cardEl.classList.remove('alfa-card-frozen');
+                frozenOverlay.classList.add('hidden');
+                freezeBtn.textContent = 'Заморозить';
+                statusBadge.textContent = 'Активна • МИР Supreme';
+            }
+
+            // Кэшбэк
+            document.getElementById('cashback-amount').textContent = `+${formatMoney(appState.cashback)}`;
+            renderCashbackWidgets();
+            renderGoals();
+            renderTransactions();
+            renderAnalytics();
+            lucide.createIcons();
+        }
+
+        // 3D Наклон карты при движении мыши
+        function handleCardTilt(e) {
+            const card = document.getElementById('alfa-card');
+            const glare = document.getElementById('card-glare');
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -6;
+            const rotateY = ((x - centerX) / centerX) * 6;
+
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            glare.style.opacity = '1';
+            glare.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+            glare.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+        }
+
+        function resetCardTilt() {
+            const card = document.getElementById('alfa-card');
+            const glare = document.getElementById('card-glare');
+            card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            glare.style.opacity = '0';
+        }
+
+        function toggleBalanceVisibility() {
+            appState.hideBalance = !appState.hideBalance;
+            saveState();
+            renderAll();
+        }
+
+        function copyCardNumber() {
+            const fullNumber = '2200 7004 8912 4819';
+            const tempInput = document.createElement('input');
+            tempInput.value = fullNumber;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Номер карты скопирован', 'check-circle');
+        }
+
+        function toggleCardDetails() {
+            appState.showCardSecrets = !appState.showCardSecrets;
+            const numEl = document.getElementById('card-number-display');
+            const cvvEl = document.getElementById('card-expiry-cvv');
+
+            if (appState.showCardSecrets) {
+                numEl.textContent = '2200 7004 8912 4819';
+                cvvEl.textContent = '09/29 • 842';
+            } else {
+                numEl.textContent = '2200 •••• •••• 4819';
+                cvvEl.textContent = '09/29 • CVV';
+            }
+        }
+
+        function toggleFreezeCard() {
+            appState.cardFrozen = !appState.cardFrozen;
+            saveState();
+            renderAll();
+            showToast(appState.cardFrozen ? 'Карта временно заморожена' : 'Карта разморожена', 'snowflake');
+        }
+
+        // ==================== КЭШБЭК ====================
+        function renderCashbackWidgets() {
+            const pillsContainer = document.getElementById('active-cashback-pills');
+            const choicesContainer = document.getElementById('cashback-choices-list');
+
+            const selectedObjs = appState.cashbackOptions.filter(o => appState.selectedCashbackIds.includes(o.id));
+            pillsContainer.innerHTML = selectedObjs.map(item => `
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-[#222228] text-xs font-semibold">
+                    <span>${item.icon}</span>
+                    <span>${item.title}</span>
+                    <span class="text-alfa-red font-bold">${item.percent}</span>
+                </div>
+            `).join('');
+
+            choicesContainer.innerHTML = appState.cashbackOptions.map(item => {
+                const isSelected = appState.selectedCashbackIds.includes(item.id);
+                return `
+                    <button onclick="toggleCashbackCategory('${item.id}')" class="w-full flex items-center justify-between p-3.5 rounded-2xl border transition-all ${isSelected ? 'border-alfa-red bg-alfa-red/10' : 'border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#222228]'}">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">${item.icon}</span>
+                            <span class="font-semibold text-sm">${item.title}</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-alfa-red text-white text-xs font-bold">${item.percent}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleCashbackCategory(id) {
+            const idx = appState.selectedCashbackIds.indexOf(id);
+            if (idx > -1) {
+                if (appState.selectedCashbackIds.length === 1) {
+                    showToast('Минимум 1 категория должна быть выбрана', 'info');
+                    return;
+                }
+                appState.selectedCashbackIds.splice(idx, 1);
+            } else {
+                if (appState.selectedCashbackIds.length >= 3) {
+                    showToast('Можно выбрать максимум 3 категории', 'info');
+                    return;
+                }
+                appState.selectedCashbackIds.push(id);
+            }
+            saveState();
+            renderCashbackWidgets();
+        }
+
+        // ==================== ИСТОРИЯ ОПЕРАЦИЙ ====================
+        function setTxFilter(filter) {
+            currentTxFilter = filter;
+            document.querySelectorAll('.tx-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.className = 'tx-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-900 text-white dark:bg-white dark:text-black transition-all whitespace-nowrap';
+                } else {
+                    btn.className = 'tx-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-[#222228] text-gray-600 dark:text-gray-300 transition-all whitespace-nowrap';
+                }
+            });
+            renderTransactions();
+        }
+
+        function renderTransactions() {
+            const listEl = document.getElementById('transactions-list');
+            const query = (document.getElementById('tx-search')?.value || '').toLowerCase();
+
+            const filtered = appState.transactions.filter(tx => {
+                const matchesType = currentTxFilter === 'all' || tx.type === currentTxFilter;
+                const matchesQuery = tx.title.toLowerCase().includes(query) || tx.category.toLowerCase().includes(query);
+                return matchesType && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-12">
+                        <p class="text-sm font-semibold text-gray-400">Операции не найдены</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(tx => {
+                const isPositive = tx.amount > 0;
+                const formattedAmount = (isPositive ? '+' : '') + formatMoney(tx.amount);
+                return `
+                    <div onclick="openReceiptModal('${tx.id}')" class="ios-btn cursor-pointer flex items-center justify-between p-3 rounded-2xl hover:bg-gray-50 dark:hover:bg-[#1F1F25] transition-colors">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-11 h-11 rounded-2xl bg-gray-100 dark:bg-[#222228] flex items-center justify-center text-xl shrink-0">
+                                ${tx.icon}
+                            </div>
+                            <div class="truncate">
+                                <h4 class="font-semibold text-sm truncate">${tx.title}</h4>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 truncate">${tx.category} • ${tx.date}</p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0 ml-3">
+                            <span class="font-bold text-sm ${isPositive ? 'text-emerald-500' : ''}">${formattedAmount}</span>
+                            ${tx.cashback > 0 ? `<span class="block text-[10px] font-semibold text-emerald-500">+${tx.cashback} ₽ кэшбэк</span>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openReceiptModal(txId) {
+            const tx = appState.transactions.find(t => t.id === txId);
+            if (!tx) return;
+
+            document.getElementById('receipt-icon').textContent = tx.icon;
+            document.getElementById('receipt-title').textContent = tx.title;
+            document.getElementById('receipt-category').textContent = tx.category;
+            const isPos = tx.amount > 0;
+            const amountEl = document.getElementById('receipt-amount');
+            amountEl.textContent = (isPos ? '+' : '') + formatMoney(tx.amount);
+            amountEl.className = `text-3xl font-extrabold mt-3 ${isPos ? 'text-emerald-500' : ''}`;
+            document.getElementById('receipt-date').textContent = tx.date;
+            document.getElementById('receipt-cashback').textContent = tx.cashback > 0 ? `+${tx.cashback} ₽` : 'Не начисляется';
+            document.getElementById('receipt-id').textContent = `#${tx.id}`;
+
+            openModal('receipt-modal');
+        }
+
+        // ==================== ПЕРЕВОДЫ И ПОПОЛНЕНИЕ ====================
+        function openTransferModal(presetName = '', presetPhone = '', type = 'phone') {
+            if (appState.cardFrozen) {
+                showToast('Разморозьте карту для выполнения переводов', 'snowflake');
+                return;
+            }
+            setTransferType(type);
+            document.getElementById('transfer-name').value = presetName;
+            document.getElementById('transfer-recipient').value = presetPhone;
+            document.getElementById('transfer-amount').value = '';
+            openModal('transfer-modal');
+        }
+
+        function setTransferType(type) {
+            currentTransferType = type;
+            const btnPhone = document.getElementById('t-type-phone');
+            const btnCard = document.getElementById('t-type-card');
+            const label = document.getElementById('transfer-target-label');
+            const input = document.getElementById('transfer-recipient');
+
+            if (type === 'phone') {
+                btnPhone.className = 'py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#16161A] shadow-sm transition-all';
+                btnCard.className = 'py-2 rounded-xl text-xs font-bold text-gray-500 transition-all';
+                label.textContent = 'Номер телефона получателя';
+                input.placeholder = '+7 (999) 000-00-00';
+            } else {
+                btnCard.className = 'py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#16161A] shadow-sm transition-all';
+                btnPhone.className = 'py-2 rounded-xl text-xs font-bold text-gray-500 transition-all';
+                label.textContent = 'Номер карты получателя';
+                input.placeholder = '2200 0000 0000 0000';
+            }
+        }
+
+        function executeTransfer() {
+            if (appState.cardFrozen) {
+                showToast('Карта заморожена', 'snowflake');
+                return;
+            }
+            const recipient = document.getElementById('transfer-recipient').value.trim();
+            const customName = document.getElementById('transfer-name').value.trim();
+            const amount = parseFloat(document.getElementById('transfer-amount').value);
+
+            if (!recipient) {
+                showToast('Укажите номер получателя', 'alert-circle');
+                return;
+            }
+            if (!amount || amount <= 0) {
+                showToast('Введите корректную сумму', 'alert-circle');
+                return;
+            }
+            if (amount > appState.balance) {
+                showToast('Недостаточно средств на карте', 'alert-circle');
+                return;
+            }
+
+            appState.balance -= amount;
+            const title = customName || (currentTransferType === 'phone' ? `Перевод ${recipient}` : `На карту ••${recipient.slice(-4)}`);
+            addTransaction(title, currentTransferType === 'phone' ? 'Перевод по СБП' : 'Перевод на карту', 'transfer', -amount, '👤', 0);
+
+            saveState();
+            renderAll();
+            closeAllModals();
+            showSuccessScreen('Перевод выполнен', `${formatMoney(amount)} отправлено (${title})`);
+        }
+
+        function executeTopup() {
+            const amount = parseFloat(document.getElementById('topup-amount').value);
+            if (!amount || amount <= 0) {
+                showToast('Введите сумму пополнения', 'alert-circle');
+                return;
+            }
+
+            appState.balance += amount;
+            addTransaction('Пополнение с другой карты', 'Пополнение СБП', 'income', amount, '💳', 0);
+            document.getElementById('topup-amount').value = '';
+
+            saveState();
+            renderAll();
+            closeAllModals();
+            showSuccessScreen('Счет пополнен', `Баланс увеличен на ${formatMoney(amount)}`);
+        }
+
+        function openServicePay(serviceTitle, emoji) {
+            if (appState.cardFrozen) {
+                showToast('Разморозьте карту для оплаты', 'snowflake');
+                return;
+            }
+            document.getElementById('service-name-input').value = serviceTitle;
+            document.getElementById('service-amount-input').value = '';
+            openModal('pay-service-modal');
+        }
+
+        function executeServicePayment() {
+            if (appState.cardFrozen) {
+                showToast('Карта заморожена', 'snowflake');
+                return;
+            }
+            const title = document.getElementById('service-name-input').value.trim() || 'Оплата услуг';
+            const amount = parseFloat(document.getElementById('service-amount-input').value);
+
+            if (!amount || amount <= 0) {
+                showToast('Введите сумму оплаты', 'alert-circle');
+                return;
+            }
+            if (amount > appState.balance) {
+                showToast('Недостаточно средств на карте', 'alert-circle');
+                return;
+            }
+
+            const cb = Math.round(amount * 0.03);
+            appState.balance -= amount;
+            appState.cashback += cb;
+            addTransaction(title, 'Оплата услуг', 'purchase', -amount, '🧾', cb);
+
+            saveState();
+            renderAll();
+            closeAllModals();
+            showSuccessScreen('Оплата прошла успешно', `${title} • ${formatMoney(amount)}`);
+        }
+
+        function addTransaction(title, category, type, amount, icon, cashback) {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            const newTx = {
+                id: 'AF-' + Math.floor(10000 + Math.random() * 90000),
+                title,
+                category,
+                type,
+                amount,
+                date: `Сегодня, ${timeStr}`,
+                icon,
+                cashback
+            };
+            appState.transactions.unshift(newTx);
+        }
+
+        // ==================== КОПИЛКИ (НАКОПИТЕЛЬНЫЕ ЦЕЛИ) ====================
+        function renderGoals() {
+            const grid = document.getElementById('goals-grid');
+            const preview = document.getElementById('home-goals-preview');
+            const totalEl = document.getElementById('total-goals-balance');
+
+            const totalSaved = appState.goals.reduce((acc, g) => acc + g.current, 0);
+            totalEl.textContent = formatMoney(totalSaved);
+
+            if (appState.goals.length === 0) {
+                grid.innerHTML = `<p class="text-sm text-gray-400 col-span-full text-center py-8">У вас пока нет копилок. Создайте первую цель!</p>`;
+                preview.innerHTML = `<p class="text-xs text-gray-400">Нет активных копилок</p>`;
+                return;
+            }
+
+            // Полный список на вкладке Копилки
+            grid.innerHTML = appState.goals.map(goal => {
+                const percent = Math.min(100, Math.round((goal.current / goal.target) * 100));
+                return `
+                    <div class="bg-white dark:bg-[#16161A] rounded-[28px] p-5 shadow-sm border border-gray-100 dark:border-white/5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-gray-100 dark:bg-[#222228] flex items-center justify-center text-2xl">
+                                    ${goal.emoji}
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-xs font-bold">${percent}%</span>
+                            </div>
+                            <h3 class="font-bold text-base mb-1">${goal.title}</h3>
+                            <div class="flex items-baseline justify-between text-xs mb-3">
+                                <span class="font-extrabold text-lg">${formatMoney(goal.current)}</span>
+                                <span class="text-gray-400">из ${formatMoney(goal.target)}</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-gray-100 dark:bg-[#222228] overflow-hidden mb-5">
+                                <div class="h-full rounded-full bg-gradient-to-r from-alfa-red to-orange-500 transition-all duration-500" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                        <button onclick="openGoalActionModal('${goal.id}')" class="ios-btn w-full py-3 rounded-2xl bg-gray-100 dark:bg-[#222228] hover:bg-alfa-red hover:text-white font-semibold text-xs transition-colors">
+                            Пополнить или снять
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            // Мини-превью на Главном экране (первые 2 копилки)
+            preview.innerHTML = appState.goals.slice(0, 2).map(goal => {
+                const percent = Math.min(100, Math.round((goal.current / goal.target) * 100));
+                return `
+                    <div onclick="openGoalActionModal('${goal.id}')" class="ios-btn cursor-pointer p-3 rounded-2xl bg-gray-50 dark:bg-[#1E1E24] flex items-center gap-3">
+                        <span class="text-2xl">${goal.emoji}</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="truncate">${goal.title}</span>
+                                <span class="ml-2 shrink-0">${formatMoney(goal.current)}</span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden">
+                                <div class="h-full rounded-full bg-alfa-red" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectGoalEmoji(emoji, btnEl) {
+            selectedGoalEmoji = emoji;
+            document.querySelectorAll('.goal-emoji-btn').forEach(b => {
+                b.classList.remove('bg-alfa-red/15', 'border-alfa-red');
+                b.classList.add('bg-gray-100', 'dark:bg-[#222228]', 'border-transparent');
+            });
+            btnEl.classList.remove('bg-gray-100', 'dark:bg-[#222228]', 'border-transparent');
+            btnEl.classList.add('bg-alfa-red/15', 'border-alfa-red');
+        }
+
+        function createNewGoal() {
+            const title = document.getElementById('new-goal-title').value.trim();
+            const target = parseFloat(document.getElementById('new-goal-target').value);
+
+            if (!title) {
+                showToast('Введите название копилки', 'alert-circle');
+                return;
+            }
+            if (!target || target < 100) {
+                showToast('Укажите целевую сумму от 100 ₽', 'alert-circle');
+                return;
+            }
+
+            appState.goals.push({
+                id: 'g-' + Date.now(),
+                title,
+                emoji: selectedGoalEmoji,
+                current: 0,
+                target
+            });
+
+            document.getElementById('new-goal-title').value = '';
+            document.getElementById('new-goal-target').value = '';
+            saveState();
+            renderAll();
+            closeAllModals();
+            showToast(`Копилка «${title}» создана`, 'piggy-bank');
+        }
+
+        function openGoalActionModal(goalId) {
+            const goal = appState.goals.find(g => g.id === goalId);
+            if (!goal) return;
+            activeGoalId = goalId;
+
+            document.getElementById('goal-action-title').textContent = `${goal.emoji} ${goal.title}`;
+            document.getElementById('goal-action-subtitle').textContent = `Накоплено: ${formatMoney(goal.current)} из ${formatMoney(goal.target)}`;
+            document.getElementById('goal-action-amount').value = '';
+            openModal('goal-action-modal');
+        }
+
+        function processGoalTransaction(action) {
+            const goal = appState.goals.find(g => g.id === activeGoalId);
+            if (!goal) return;
+
+            const amount = parseFloat(document.getElementById('goal-action-amount').value);
+            if (!amount || amount <= 0) {
+                showToast('Введите корректную сумму', 'alert-circle');
+                return;
+            }
+
+            if (action === 'deposit') {
+                if (amount > appState.balance) {
+                    showToast('Недостаточно средств на карте', 'alert-circle');
+                    return;
+                }
+                appState.balance -= amount;
+                goal.current += amount;
+                addTransaction(`Копилка «${goal.title}»`, 'Пополнение копилки', 'transfer', -amount, goal.emoji, 0);
+                saveState();
+                renderAll();
+                closeAllModals();
+                showSuccessScreen('Копилка пополнена', `+${formatMoney(amount)} в «${goal.title}»`);
+            } else {
+                if (amount > goal.current) {
+                    showToast('В копилке недостаточно средств', 'alert-circle');
+                    return;
+                }
+                goal.current -= amount;
+                appState.balance += amount;
+                addTransaction(`Из копилки «${goal.title}»`, 'Снятие с копилки', 'income', amount, goal.emoji, 0);
+                saveState();
+                renderAll();
+                closeAllModals();
+                showSuccessScreen('Средства переведены на карту', `+${formatMoney(amount)} зачислено`);
+            }
+        }
+
+        // ==================== АНАЛИТИКА РАСХОДОВ ====================
+        function renderAnalytics() {
+            const expenses = appState.transactions.filter(t => t.amount < 0);
+            const totalSpent = expenses.reduce((sum, t) => sum + Math.abs(t.amount), 0);
+            document.getElementById('analytics-total-spent').textContent = formatMoney(totalSpent);
+
+            const breakdownEl = document.getElementById('analytics-breakdown');
+            const donutEl = document.getElementById('analytics-donut');
+
+            if (totalSpent === 0) {
+                breakdownEl.innerHTML = `<p class="text-sm text-gray-400">Пока нет расходов за этот период</p>`;
+                donutEl.style.background = '#374151';
+                return;
+            }
+
+            // Группировка по категориям
+            const groups = {};
+            expenses.forEach(t => {
+                groups[t.category] = (groups[t.category] || 0) + Math.abs(t.amount);
+            });
+
+            const colors = ['#EF3124', '#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899'];
+            const sorted = Object.entries(groups).sort((a, b) => b[1] - a[1]);
+
+            let currentDeg = 0;
+            const gradientParts = [];
+
+            breakdownEl.innerHTML = sorted.map(([cat, val], idx) => {
+                const color = colors[idx % colors.length];
+                const pct = Math.round((val / totalSpent) * 100);
+                const nextDeg = currentDeg + (val / totalSpent) * 100;
+                gradientParts.push(`${color} ${currentDeg}% ${nextDeg}%`);
+                currentDeg = nextDeg;
+
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full" style="background:${color}"></span>
+                                <span>${cat}</span>
+                            </div>
+                            <span>${formatMoney(val)} <span class="text-gray-400">(${pct}%)</span></span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-gray-100 dark:bg-[#222228] overflow-hidden">
+                            <div class="h-full rounded-full" style="width:${pct}%; background:${color}"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            donutEl.style.background = `conic-gradient(${gradientParts.join(', ')})`;
+        }
+
+        // ==================== НАСТРОЙКИ И УПРАВЛЕНИЕ МОДАЛКАМИ ====================
+        function saveNewPin() {
+            const val = document.getElementById('new-pin-input').value.trim();
+            if (val.length !== 4) {
+                showToast('PIN-код должен состоять из 4 цифр', 'alert-circle');
+                return;
+            }
+            appState.user.pin = val;
+            document.getElementById('new-pin-input').value = '';
+            saveState();
+            closeAllModals();
+            showToast('PIN-код успешно обновлен', 'shield-check');
+        }
+
+        function saveNewName() {
+            const val = document.getElementById('edit-name-input').value.trim();
+            if (!val) return;
+            appState.user.name = val;
+            saveState();
+            renderAll();
+            closeAllModals();
+            showToast('Имя обновлено', 'check');
+        }
+
+        function hardResetApp() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+
+        function openModal(modalId) {
+            if (modalId === 'edit-name-modal' && appState.user) {
+                document.getElementById('edit-name-input').value = appState.user.name;
+            }
+            const backdrop = document.getElementById('modal-backdrop');
+            const modal = document.getElementById(modalId);
+            backdrop.classList.remove('hidden');
+            setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+            modal.classList.remove('hidden');
+            modal.classList.add('animate-spring-in');
+        }
+
+        function closeAllModals() {
+            const backdrop = document.getElementById('modal-backdrop');
+            backdrop.classList.add('opacity-0');
+            setTimeout(() => backdrop.classList.add('hidden'), 200);
+            document.querySelectorAll('.modal-box').forEach(m => {
+                m.classList.add('hidden');
+                m.classList.remove('animate-spring-in');
+            });
+        }
+
+        function showSuccessScreen(title, desc) {
+            document.getElementById('success-title').textContent = title;
+            document.getElementById('success-desc').textContent = desc;
+            openModal('success-modal');
+        }
+
+        // Dynamic Island Тост-уведомления
+        function showToast(message, iconName = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'animate-spring-in flex items-center gap-2.5 px-4 py-3 rounded-full bg-gray-900/95 dark:bg-white/95 text-white dark:text-black shadow-xl backdrop-blur-md text-xs font-semibold border border-white/10';
+            toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 text-alfa-red shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
